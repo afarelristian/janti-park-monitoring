@@ -1,0 +1,10 @@
+# Salin menjadi data.yaml setelah dataset foto & label siap
+path: ./dataset
+train: images/train
+val: images/val
+
+names:
+  0: motor
+  1: mobil
+  2: kereta_kelinci
+  3: mini_bus

@@ -1,0 +1,17 @@
+# Python
+python-ai/__pycache__/
+python-ai/runs/
+python-ai/*.pt
+python-ai/models/*.pt
+python-ai/models/dataset/
+python-ai/models/data.yaml
+
+# Upload sementara
+public/assets/uploads/snapshots/*
+!public/assets/uploads/snapshots/.gitkeep
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
