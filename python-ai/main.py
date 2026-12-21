@@ -18,16 +18,16 @@ API_KEY = "jp_ai_secret_key_ganti_saat_produksi_2026"
 MODEL_PATH = "models/janti_park_best.pt"  # Otomatis fallback ke yolov8n.pt jika belum ada
 
 # Jika laptop hanya punya 1 webcam, set True agar kamera 'masuk' saja yang aktif
-USE_SINGLE_WEBCAM = True
+USE_SINGLE_WEBCAM = False
 
 CAMERA_CONFIGS = {
     "masuk": {
-        "source": "0",  # Ubah ke "rtsp://user:pass@ip:554/stream" untuk CCTV
+        "source": "1",  # Ubah ke "rtsp://user:pass@ip:554/stream" untuk CCTV
         "line": (0, 300, 640, 300),
         "direction": "top_to_bottom",
     },
     "keluar": {
-        "source": "1",
+        "source": "0",
         "line": (0, 300, 640, 300),
         "direction": "bottom_to_top",
     },
