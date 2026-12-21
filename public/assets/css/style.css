@@ -1,28 +1,454 @@
-/* public/assets/css/style.css */
+/* public/assets/css/style.css
+ * Redesign UI: Light Minimalist SaaS Theme (UI Only — zero backend changes)
+ */
+
+:root {
+    --jp-bg-app: #F8F9FC;
+    --jp-bg-surface: #FFFFFF;
+    --jp-border: #EAECF0;
+    --jp-border-strong: #D0D5DD;
+    --jp-text-primary: #101828;
+    --jp-text-secondary: #475467;
+    --jp-text-muted: #667085;
+    --jp-primary: #3B4FE4;
+    --jp-primary-hover: #2F41C9;
+    --jp-primary-soft: #EEF0FF;
+
+    --jp-success-bg: #ECFDF3;
+    --jp-success-text: #027A48;
+    --jp-warning-bg: #FFFAEB;
+    --jp-warning-text: #B54708;
+    --jp-danger-bg: #FEF3F2;
+    --jp-danger-text: #B42318;
+    --jp-info-bg: #EEF0FF;
+    --jp-info-text: #3B4FE4;
+    --jp-neutral-bg: #F2F4F7;
+    --jp-neutral-text: #475467;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--jp-bg-surface) !important;
+    color: var(--jp-text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Sidebar (Light Minimal) ===== */
 .sidebar {
-    width: 260px;
+    width: 256px;
     min-height: 100vh;
+    background-color: var(--jp-bg-app) !important;
+    border-right: 1px solid var(--jp-border);
+    color: var(--jp-text-secondary) !important;
     transition: transform 0.25s ease;
     z-index: 1040;
 }
 
+.sidebar-brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background-color: var(--jp-primary);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+
+.sidebar-context-card {
+    background-color: var(--jp-bg-surface);
+    border: 1px solid var(--jp-border);
+    border-radius: 10px;
+    padding: 0.65rem 0.75rem;
+}
+
+.sidebar .nav-header {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--jp-text-muted) !important;
+    margin-top: 1.15rem;
+    margin-bottom: 0.35rem;
+    padding: 0 0.65rem;
+}
+
 .sidebar .nav-link {
-    border-radius: 0.5rem;
-    padding: 0.6rem 0.9rem;
-    font-size: 0.92rem;
+    border-radius: 8px;
+    padding: 0.56rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--jp-text-secondary) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar .nav-link i {
+    font-size: 1rem;
+    color: var(--jp-text-muted);
 }
 
 .sidebar .nav-link:hover:not(.active) {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #fff !important;
+    background-color: #EEF1F6;
+    color: var(--jp-text-primary) !important;
 }
 
-.stat-card {
-    transition: transform 0.15s ease;
+.sidebar .nav-link:hover:not(.active) i {
+    color: var(--jp-text-primary);
 }
 
-.stat-card:hover {
-    transform: translateY(-2px);
+.sidebar .nav-link.active {
+    background-color: var(--jp-primary-soft) !important;
+    color: var(--jp-primary) !important;
+    font-weight: 600;
+}
+
+.sidebar .nav-link.active i {
+    color: var(--jp-primary);
+}
+
+/* ===== Main Content & Topbar ===== */
+.main-content {
+    background-color: var(--jp-bg-surface);
+    min-width: 0;
+}
+
+.topbar {
+    background-color: var(--jp-bg-surface) !important;
+    border-bottom: 1px solid var(--jp-border) !important;
+    min-height: 64px;
+}
+
+.topbar-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--jp-text-primary);
+    letter-spacing: -0.01em;
+}
+
+.topbar-quick-add {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--jp-primary);
+    color: #fff;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.topbar-quick-add:hover {
+    background-color: var(--jp-primary-hover);
+    color: #fff;
+}
+
+.user-avatar-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--jp-primary-soft);
+    color: var(--jp-primary);
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== Cards & Containers ===== */
+.card {
+    border: 1px solid var(--jp-border) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    background-color: var(--jp-bg-surface);
+}
+
+.card-header {
+    background-color: var(--jp-bg-surface) !important;
+    border-bottom: 1px solid var(--jp-border) !important;
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+/* ===== KPI Strip (Dashboard) ===== */
+.kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+    border: 1px solid var(--jp-border);
+    border-radius: 12px;
+    background-color: var(--jp-bg-surface);
+    overflow: hidden;
+}
+
+.kpi-item {
+    padding: 1.05rem 1.15rem;
+    border-right: 1px solid var(--jp-border);
+}
+
+.kpi-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--jp-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+}
+
+.kpi-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--jp-text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.kpi-status-col {
+    padding: 0.85rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    min-width: 195px;
+    background-color: #FCFCFD;
+}
+
+.kpi-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.74rem;
+    color: var(--jp-text-muted);
+}
+
+/* ===== Underline Tabs ===== */
+.jp-tabs {
+    border-bottom: 1px solid var(--jp-border);
+    gap: 1.25rem;
+}
+
+.jp-tabs .nav-link {
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    background: transparent !important;
+    color: var(--jp-text-muted) !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.6rem 0.15rem 0.7rem !important;
+    border-radius: 0 !important;
+}
+
+.jp-tabs .nav-link:hover {
+    color: var(--jp-text-primary) !important;
+}
+
+.jp-tabs .nav-link.active {
+    color: var(--jp-primary) !important;
+    border-bottom-color: var(--jp-primary) !important;
+    font-weight: 600;
+}
+
+/* ===== Minimalist Tables ===== */
+.table {
+    color: var(--jp-text-secondary);
+    margin-bottom: 0;
+}
+
+.table > thead,
+.table > thead.table-light {
+    background-color: #F9FAFB !important;
+}
+
+.table > thead > tr > th {
+    background-color: #F9FAFB !important;
+    color: var(--jp-text-muted) !important;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--jp-border) !important;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+.table > tbody > tr > td {
+    border-bottom: 1px solid var(--jp-border);
+    padding-top: 0.78rem;
+    padding-bottom: 0.78rem;
+    font-size: 0.84rem;
+    vertical-align: middle;
+}
+
+.table > tbody > tr:hover > td {
+    background-color: #F9FAFB;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+    background-color: var(--jp-primary) !important;
+    border-color: var(--jp-primary) !important;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--jp-primary-hover) !important;
+    border-color: var(--jp-primary-hover) !important;
+}
+
+.btn-outline-primary {
+    color: var(--jp-primary);
+    border-color: var(--jp-primary);
+    border-radius: 8px;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--jp-primary-soft);
+    border-color: var(--jp-primary);
+    color: var(--jp-primary);
+}
+
+.btn-check:checked + .btn-outline-primary,
+.btn-check:active + .btn-outline-primary,
+.btn-outline-primary.active,
+.btn-outline-primary:active {
+    background-color: var(--jp-primary);
+    border-color: var(--jp-primary);
+    color: #FFFFFF;
+}
+
+.btn-check:checked + .btn-outline-primary small {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+.btn-outline-secondary {
+    border-color: var(--jp-border-strong) !important;
+    color: var(--jp-text-secondary) !important;
+    border-radius: 8px;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--jp-neutral-bg) !important;
+    color: var(--jp-text-primary) !important;
+}
+
+.btn-outline-danger {
+    border-color: #FECACA !important;
+    color: var(--jp-danger-text) !important;
+    border-radius: 8px;
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--jp-danger-bg) !important;
+    color: var(--jp-danger-text) !important;
+}
+
+.btn-success {
+    border-radius: 8px;
+}
+
+/* ===== Soft Inputs ===== */
+.form-control,
+.form-select {
+    border-color: var(--jp-border-strong);
+    border-radius: 8px;
+    font-size: 0.86rem;
+    color: var(--jp-text-primary);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--jp-primary);
+    box-shadow: 0 0 0 3px rgba(59, 79, 228, 0.12);
+}
+
+/* ===== Pastel Badges (Global override for consistent UI) ===== */
+.badge {
+    font-weight: 600 !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.03em;
+    padding: 0.35em 0.68em !important;
+    border-radius: 999px !important;
+    text-transform: uppercase;
+}
+
+.badge.bg-success {
+    background-color: var(--jp-success-bg) !important;
+    color: var(--jp-success-text) !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--jp-warning-bg) !important;
+    color: var(--jp-warning-text) !important;
+}
+
+.badge.bg-danger {
+    background-color: var(--jp-danger-bg) !important;
+    color: var(--jp-danger-text) !important;
+}
+
+.badge.bg-primary,
+.badge.bg-info {
+    background-color: var(--jp-info-bg) !important;
+    color: var(--jp-info-text) !important;
+}
+
+.badge.bg-secondary {
+    background-color: var(--jp-neutral-bg) !important;
+    color: var(--jp-neutral-text) !important;
+}
+
+/* ===== Pagination ===== */
+.pagination .page-link {
+    border-color: var(--jp-border);
+    color: var(--jp-text-secondary);
+    font-size: 0.8rem;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--jp-primary);
+    border-color: var(--jp-primary);
+    color: #fff;
+}
+
+/* ===== Alerts ===== */
+.alert {
+    border-radius: 10px;
+    border-width: 1px;
+    font-size: 0.86rem;
+}
+
+/* ===== Footer ===== */
+footer.app-footer {
+    background-color: var(--jp-bg-surface);
+    border-top: 1px solid var(--jp-border);
+    color: var(--jp-text-muted);
+    font-size: 0.78rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1199.98px) {
+    .kpi-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .kpi-item {
+        border-bottom: 1px solid var(--jp-border);
+    }
+    .kpi-status-col {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 1.25rem;
+    }
 }
 
 @media (max-width: 991.98px) {
@@ -31,8 +457,46 @@
         top: 0;
         left: 0;
         transform: translateX(-100%);
+        box-shadow: 0 12px 32px rgba(16, 24, 40, 0.12);
     }
     .sidebar.show {
         transform: translateX(0);
     }
+}
+
+@media (max-width: 575.98px) {
+    .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Fix warna teks & efek klik untuk tombol pilihan (btn-check) */
+.btn-check:checked + .btn-outline-primary,
+.btn-check:active + .btn-outline-primary,
+.btn-outline-primary.active,
+.btn-outline-primary:active {
+    background-color: var(--jp-primary) !important;
+    border-color: var(--jp-primary) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-check:checked + .btn-outline-primary small,
+.btn-check:active + .btn-outline-primary small {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--jp-primary-soft) !important;
+    color: var(--jp-primary) !important;
+}
+
+.btn-check:checked + .btn-outline-primary:hover {
+    background-color: var(--jp-primary-hover) !important;
+    color: #FFFFFF !important;
+}
+
+/* Efek terasa terklik pada semua tombol */
+.btn:active,
+.topbar-quick-add:active {
+    transform: scale(0.97);
 }

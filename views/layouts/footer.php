@@ -1,4 +1,4 @@
-            <footer class="mt-auto py-3 px-4 bg-white border-top text-muted small d-flex justify-content-between">
+            <footer class="app-footer mt-auto py-3 px-4 d-flex flex-wrap gap-2 justify-content-between">
                 <span>&copy; <?= date('Y') ?> Janti Park Vehicle Monitoring System</span>
                 <span>Pembaruan otomatis aktif</span>
             </footer>

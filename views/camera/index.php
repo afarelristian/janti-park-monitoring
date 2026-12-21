@@ -8,14 +8,12 @@ $isAdmin = has_role('admin');
         <div class="alert alert-<?= e($flash['type']) ?> alert-dismissible fade show"><?= e($flash['message']) ?><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
     <?php endif; ?>
 
-    <div class="alert alert-info small d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
-        <div>
-            <strong>Mode Kamera AI:</strong> Pastikan service Python lokal sudah dijalankan (<code>python python-ai/camera_test.py</code>) agar live stream webcam/RTSP tampil.
-        </div>
-        <a href="<?= e(BASE_URL) ?>/index.php?page=transactions-entry" class="btn btn-sm btn-primary">
+    <div class="d-flex justify-content-end mb-3">
+        <a href="<?= e(BASE_URL) ?>/index.php?page=transactions-entry" class="btn btn-sm btn-primary px-3">
             <i class="bi bi-pencil-square me-1"></i> Pencatatan Manual (Cadangan)
         </a>
     </div>
+
 
     <div class="row g-4">
         <?php foreach ($cameras as $cam):
