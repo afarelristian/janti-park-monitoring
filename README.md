@@ -120,3 +120,13 @@ Server stream video lokal berjalan di `http://127.0.0.1:5000` dan otomatis mengi
 - Instal dependency tambahan di folder `python-ai/`:
   ```powershell
   py -3.13 -m pip install easyocr
+
+### Deteksi Plat Nomor Otomatis (ANPR / EasyOCR)
+
+1. Install dependency EasyOCR:
+   - Windows: `py -3.13 -m pip install easyocr`
+   - macOS/Linux: `pip3 install easyocr`
+2. Download model deteksi plat nomor YOLOv8 (`best.pt`) dari [Hugging Face — Koushim/yolov8-license-plate-detection](https://huggingface.co/Koushim/yolov8-license-plate-detection) (tab **Files and versions**).
+3. Rename file tersebut menjadi **`plate_best.pt`**, lalu simpan di:
+   ```text
+   python-ai/models/plate_best.pt
