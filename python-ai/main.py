@@ -2,6 +2,7 @@
 import time
 import threading
 import cv2
+from plate_reader import PlateReader
 from flask import Flask, Response
 from camera import CameraStream
 from detector import VehicleDetector
@@ -34,6 +35,8 @@ CAMERA_CONFIGS = {
 
 api = PhpApiClient(PHP_BASE_URL, API_KEY)
 app = Flask(__name__)
+
+plate_reader = PlateReader(plate_model_path="models/plate_best.pt", use_gpu=False)
 
 # Inisialisasi modul per kamera
 active_roles = ["masuk"] if USE_SINGLE_WEBCAM else ["masuk", "keluar"]
@@ -87,11 +90,13 @@ def process_and_stream(role: str):
 
             # Kirim ke REST API PHP tepat sekali saat melewati garis hitung
             if crossed:
+                plate_number = plate_reader.read_plate(frame, (x1, y1, x2, y2))
                 payload = {
                     "camera_role": role,
                     "tracking_id": str(tid),
                     "vehicle_category": cat,
                     "confidence": conf,
+                    "plate_number": plate_number,
                 }
                 print(f"[{role.upper()}] MELEWATI GARIS -> {payload}")
                 resp = api.send_detection(payload)

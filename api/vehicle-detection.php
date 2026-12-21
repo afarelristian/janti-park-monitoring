@@ -30,6 +30,9 @@ $cameraRole = $input['camera_role'] ?? '';
 $trackingId = trim((string)($input['tracking_id'] ?? ''));
 $category = $input['vehicle_category'] ?? '';
 $confidence = (float)($input['confidence'] ?? 0);
+$rawPlate = strtoupper(trim((string)($input['plate_number'] ?? '')));
+$plateNumber = ($rawPlate !== '') ? substr($rawPlate, 0, 20) : null;
+
 
 $allowedCategories = ['motor', 'mobil', 'kereta_kelinci', 'mini_bus'];
 
@@ -118,18 +121,31 @@ if ($cameraRole === 'masuk') {
 
         $trxCode = 'JP-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
 
+                $vehicleId = null;
+        if ($plateNumber !== null) {
+            $stmtVeh = $pdo->prepare("SELECT id FROM vehicles WHERE plate_number = :plate LIMIT 1");
+            $stmtVeh->execute([':plate' => $plateNumber]);
+            $veh = $stmtVeh->fetch();
+            if ($veh) {
+                $vehicleId = (int)$veh['id'];
+            }
+        }
+
         $stmtTrx = $pdo->prepare(
             "INSERT INTO parking_transactions
-             (transaction_code, rate_id, vehicle_category, rate_snapshot, entry_source, entry_camera_id, entry_time, status)
-             VALUES (:code, :rate_id, :cat, :rate_snapshot, 'ai_camera', :cam_id, NOW(), 'sedang_parkir')"
+             (transaction_code, vehicle_id, rate_id, vehicle_category, plate_number, rate_snapshot, entry_source, entry_camera_id, entry_time, status)
+             VALUES (:code, :vehicle_id, :rate_id, :cat, :plate, :rate_snapshot, 'ai_camera', :cam_id, NOW(), 'sedang_parkir')"
         );
         $stmtTrx->execute([
             ':code'          => $trxCode,
+            ':vehicle_id'    => $vehicleId,
             ':rate_id'       => (int)$rate['id'],
             ':cat'           => $category,
+            ':plate'         => $plateNumber,
             ':rate_snapshot' => (float)$rate['flat_rate'],
             ':cam_id'        => $cameraId,
         ]);
+
         $trxId = (int)$pdo->lastInsertId();
 
         $pdo->prepare(
@@ -172,15 +188,32 @@ if ($cameraRole === 'masuk') {
 // cameraRole === 'keluar'
 // Tidak menutup transaksi otomatis; cari kandidat transaksi aktif tertua untuk diverifikasi penjaga
 try {
-    $stmtMatch = $pdo->prepare(
-        "SELECT id, transaction_code, entry_time
-         FROM parking_transactions
-         WHERE status = 'sedang_parkir' AND vehicle_category = :cat
-         ORDER BY entry_time ASC
-         LIMIT 1"
-    );
-    $stmtMatch->execute([':cat' => $category]);
-    $candidate = $stmtMatch->fetch();
+    $candidate = null;
+    if ($plateNumber !== null) {
+        $stmtPlateMatch = $pdo->prepare(
+            "SELECT id, transaction_code, plate_number, entry_time
+             FROM parking_transactions
+             WHERE status = 'sedang_parkir' AND plate_number = :plate
+             ORDER BY entry_time ASC
+             LIMIT 1"
+        );
+        $stmtPlateMatch->execute([':plate' => $plateNumber]);
+        $candidate = $stmtPlateMatch->fetch() ?: null;
+    }
+
+    // Fallback jika plat tidak terbaca / belum cocok: cari kategori sama tertua (FIFO)
+    if (!$candidate) {
+        $stmtMatch = $pdo->prepare(
+            "SELECT id, transaction_code, plate_number, entry_time
+             FROM parking_transactions
+             WHERE status = 'sedang_parkir' AND vehicle_category = :cat
+             ORDER BY entry_time ASC
+             LIMIT 1"
+        );
+        $stmtMatch->execute([':cat' => $category]);
+        $candidate = $stmtMatch->fetch() ?: null;
+    }
+
 
     $candidateId = $candidate ? (int)$candidate['id'] : null;
 
