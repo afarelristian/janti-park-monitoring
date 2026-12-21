@@ -115,3 +115,8 @@ Server stream video lokal berjalan di `http://127.0.0.1:5000` dan otomatis mengi
 - **QRIS Statis**: Konfirmasi pembayaran QRIS masih memerlukan verifikasi manual penjaga terhadap notifikasi/mutasi merchant.
 - **Kategori `kereta_kelinci`**: Membutuhkan custom dataset dan custom training sebelum dapat dikenali otomatis oleh YOLO.
 - **Rekaman Keamanan**: Untuk bukti video 24 jam (misalnya kasus kehilangan kendaraan), tetap disarankan menggunakan NVR/rekaman kontinu CCTV RTSP terpisah.
+
+### Pembacaan Plat Nomor Otomatis (ANPR / OCR)
+- Instal dependency tambahan di folder `python-ai/`:
+  ```powershell
+  py -3.13 -m pip install easyocr
